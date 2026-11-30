@@ -33,6 +33,16 @@
   ],
   "videos": [
     {
+      "slug": "yapay-zeka-ajanlari-ve-varolussal-risk",
+      "title": "A realistic path from rogue AI agents to human extinction",
+      "language": "en",
+      "publisher": "80,000 Hours",
+      "topic": "Yapay zekâ ve varoluşsal risk",
+      "excerpt": "Luisa Rodriguez, denetimden çıkan yapay zekâ ajanlarının insanlık için oluşturabileceği varoluşsal risk senaryolarını ve bu risklere karşı alınabilecek önlemleri tartışıyor.",
+      "youtubeId": "RIJJB5B2lHU",
+      "poster": "yapay-zeka-ajanlari-ve-varolussal-risk.jpg"
+    },
+    {
       "slug": "hugging-face-olayi",
       "title": "Hugging Face olayının incelenmesi ve sonrası",
       "language": "en",
