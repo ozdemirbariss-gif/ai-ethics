@@ -24,12 +24,22 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+      - name: Derleme bağımlılıklarını kur
+        run: npm ci
       - name: Kaynakları kontrol et
         run: npm run check
+      - name: Pages ayarlarını hazırla
+        id: pages
+        uses: actions/configure-pages@v5
       - name: Siteyi oluştur
         run: npm run build
-      - name: Pages ayarlarını hazırla
-        uses: actions/configure-pages@v5
+        env:
+          SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Tüm sayfaların sekme simgelerini doğrula
+        run: npm run verify
+        env:
+          SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Site dosyalarını yükle
         uses: actions/upload-pages-artifact@v3
         with:

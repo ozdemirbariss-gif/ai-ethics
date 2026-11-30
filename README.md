@@ -4,7 +4,11 @@ Yapay zekâ araştırmaları, incelemeler, web’den seçilen makaleler ve video
 
 ## Yerel kullanım
 
-Node.js 20 veya üzeri yeterlidir; paket kurulumu gerekmez.
+Node.js 20 veya üzeri kullanın. İlk kullanımda derleme bağımlılıklarını kurun:
+
+```sh
+npm ci
+```
 
 ```sh
 npm run dev
@@ -15,6 +19,7 @@ Site `http://127.0.0.1:4173` adresinde açılır. Kaynakları değiştirdikten s
 ```sh
 npm run check
 npm run build
+npm run verify
 ```
 
 Yayımlanacak dosyalar `dist/` klasörüne üretilir. Bu klasör sürüm kontrolüne dahil edilmez.
@@ -61,6 +66,12 @@ Okuma listesi ve tema yalnızca kullanılan tarayıcıda saklanır. Harici yazı
 ## Yayımlama
 
 `main` dalına gönderilen değişiklikler `.github/workflows/pages.yml` ile GitHub Pages üzerinde yayımlanır. Deponun **Settings → Pages → Source** ayarı **GitHub Actions** olmalıdır. `dist/` klasörü başka bir statik sunucuda da barındırılabilir.
+
+## Logo ve sekme simgeleri
+
+Logonun tek kaynağı `src/images/ai-ethics-mark.svg` dosyasıdır. Derleme, aynı SVG’den 16, 32 ve 48 piksel PNG’leri, çok boyutlu ICO’yu, 180 piksel Apple simgesini ve Safari sabitlenmiş sekme maskesini üretir. Görsel değiştiğinde dosya adresleri içerik özetiyle otomatik yenilenir. Ana sayfa, etik dosyaları, yazılar ve hata sayfası aynı simge tanımlarını kullanır; eski simge dosyalarını elle geri eklemeyin.
+
+`npm run verify`, oluşturulan her HTML sayfasındaki simge yollarını ve dosyalarını kontrol eder. GitHub Pages yayınından önce bu kontrol otomatik çalışır. Siteyi yerel sunucunun bir alt dizinine yerleştiriyorsanız derleme ve doğrulamada `SITE_BASE_PATH` değişkenini aynı alt dizine ayarlayın.
 
 ## Kaynak dosyalar
 
