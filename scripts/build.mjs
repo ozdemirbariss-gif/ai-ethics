@@ -9,12 +9,13 @@ const versionOf = content => createHash('sha256').update(content).digest('hex').
 const styleVersion = versionOf(await readFile(path.join(root, 'src/styles.css')));
 const logoFile = 'ai-ethics-mark.svg';
 const tabFile = 'ai-ethics-tab.png';
-const [logoImage, tabImage] = await Promise.all([
+const [logoImage, tabImage, favicon] = await Promise.all([
   readFile(path.join(root, 'src/images', logoFile)),
-  readFile(path.join(root, 'src/images', tabFile))
+  readFile(path.join(root, 'src/images', tabFile)),
+  readFile(path.join(root, 'src/images/ai-ethics-tab.ico'))
 ]);
 const logoAsset = `assets/${logoFile}?v=${versionOf(logoImage)}`;
-const tabAsset = `assets/ai-ethics-tab-${versionOf(tabImage)}.png`;
+const tabAsset = `assets/ai-ethics-tab-${versionOf(favicon)}.ico`;
 const siteName = 'AI Ethics';
 const defaultThemeColor = '#152e3c';
 const articles = JSON.parse(await readFile(path.join(root, 'content/articles.json'), 'utf8'));
@@ -159,7 +160,9 @@ await mkdir(path.join(output, 'assets'), { recursive: true });
 await Promise.all([
   copyFile(path.join(root, 'src/styles.css'), path.join(output, 'assets/styles.css')),
   writeFile(path.join(output, 'assets', logoFile), logoImage),
-  writeFile(path.join(output, tabAsset), tabImage),
+  writeFile(path.join(output, tabAsset), favicon),
+  writeFile(path.join(output, 'favicon.ico'), favicon),
+  writeFile(path.join(output, `assets/ai-ethics-tab-${versionOf(tabImage)}.png`), tabImage),
   writeFile(path.join(output, 'assets/favicon.svg'), logoImage),
   writeFile(path.join(output, 'assets', tabFile), tabImage)
 ]);
@@ -327,7 +330,7 @@ for (const a of articles) {
     ? `<a href="../../${ethicsPath}#arastirma-incelemeleri">${ethicsLabel}</a>`
     : '<a href="../../#yazilar">Çalışma arşivi</a>';
   const html = `<!doctype html>
-<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="${defaultThemeColor}"><title>${escape(a.title)} | ${siteName}</title><meta name="description" content="${escape(a.excerpt)}"><meta property="og:title" content="${escape(a.title)}"><meta property="og:site_name" content="${siteName}"><meta property="og:description" content="${escape(a.excerpt)}"><meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><link rel="icon" type="image/png" sizes="32x32" href="../../${tabAsset}"><link rel="stylesheet" href="../../assets/styles.css?v=${styleVersion}"><script type="module" src="../../assets/app.js?v=${appVersion}"></script></head>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="${defaultThemeColor}"><title>${escape(a.title)} | ${siteName}</title><meta name="description" content="${escape(a.excerpt)}"><meta property="og:title" content="${escape(a.title)}"><meta property="og:site_name" content="${siteName}"><meta property="og:description" content="${escape(a.excerpt)}"><meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../../${tabAsset}"><link rel="stylesheet" href="../../assets/styles.css?v=${styleVersion}"><script type="module" src="../../assets/app.js?v=${appVersion}"></script></head>
 <body data-base="../../" data-article="${a.slug}"${a.document ? ' class="study-guide"' : ''}><a class="skip-link" href="#icerik">İçeriğe geç</a><div class="reading-progress" id="reading-progress"></div>${header('../../')}
 <main id="icerik" class="reader wrap"><nav class="breadcrumbs" aria-label="İçerik yolu"><a href="../../">Ana sayfa</a><span aria-hidden="true">/</span>${archiveLink}<span aria-hidden="true">/</span><span>${escape(fields[a.category])}</span></nav>
 <div class="reader-heading">${metadata(a)}<h1>${escape(a.title)}</h1><p class="reader-deck">${escape(a.excerpt)}</p><div class="reader-controls"><span class="sample-label">${a.sample ? 'ÖRNEK METİN · KAVRAMSAL ÇALIŞMA' : escape(a.type)}</span><div><button type="button" class="icon-button" id="font-size" aria-label="Yazı boyutunu büyüt" aria-pressed="false"><span class="font-icon">Aa</span></button>${saveButton(a)}<button class="text-button" type="button" id="share-article">Bağlantıyı kopyala</button></div></div></div>
