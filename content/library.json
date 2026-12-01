@@ -33,6 +33,16 @@
   ],
   "videos": [
     {
+      "slug": "gemini-genel-yapay-zekaya-giden-yol",
+      "title": "Is Gemini our path to AGI?",
+      "language": "en",
+      "publisher": "Google DeepMind",
+      "topic": "Genel yapay zekâ ve Gemini",
+      "excerpt": "Hannah Fry ve Koray Kavukcuoglu, Gemini’nin gelişimini, genel yapay zekâya (AGI) giden yolda gerçek dünya ürünlerinin rolünü, kendi kendini geliştirmeyi ve güvenliği tartışıyor.",
+      "youtubeId": "FORdPIWOH5k",
+      "poster": "gemini-genel-yapay-zekaya-giden-yol.jpg"
+    },
+    {
       "slug": "yapay-zeka-ajanlari-ve-varolussal-risk",
       "title": "A realistic path from rogue AI agents to human extinction",
       "language": "en",
